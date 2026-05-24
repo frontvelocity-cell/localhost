@@ -1,269 +1,227 @@
-# Playwright TypeScript Automation Project
+# Playwright Automation Project
 
-A comprehensive Playwright automation test suite built with TypeScript, featuring modern testing practices and robust configuration.
+This project contains automated tests for the application running at `http://localhost:3000` using Playwright.
 
-## 🚀 Features
+## Prerequisites
 
-- **TypeScript Support**: Full TypeScript implementation with strict typing
-- **Multi-Browser Testing**: Chrome, Firefox, Safari, and mobile browsers
-- **Accessibility Testing**: Built-in accessibility checks and best practices
-- **Responsive Testing**: Mobile and desktop viewport testing
-- **Visual Testing**: Screenshot capture and visual regression capabilities
-- **Comprehensive Reporting**: HTML, JSON, and JUnit reports
-- **CI/CD Ready**: Optimized for continuous integration environments
+- Node.js (version 14 or higher)
+- npm or yarn package manager
+- The target application running on `http://localhost:3000`
 
-## 📋 Prerequisites
+## Installation
 
-- Node.js (v16 or higher)
-- npm or yarn
-- A running application on `http://localhost:3000` (or update the baseURL in `playwright.config.ts`)
-
-## 🛠️ Installation
-
-1. **Clone or create the project structure**:
-   ```bash
-   mkdir playwright-typescript-project
-   cd playwright-typescript-project
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Install Playwright browsers**:
-   ```bash
-   npm run install:browsers
-   ```
-
-## 🏃‍♂️ Running Tests
-
-### Basic Commands
+1. Clone this repository or create a new directory for the project
+2. Install dependencies:
 
 ```bash
-# Run all tests
-npm test
-
-# Run tests in headed mode (visible browser)
-npm run test:headed
-
-# Run tests with UI mode (interactive)
-npm run test:ui
-
-# Debug tests
-npm run test:debug
-
-# Generate code (record interactions)
-npm run test:codegen
+npm install
 ```
 
-### Advanced Options
+3. Install Playwright browsers:
 
 ```bash
-# Run specific test file
-npx playwright test tests/homepage.spec.ts
-
-# Run tests in specific browser
-npx playwright test --project=chromium
-
-# Run tests with specific tag
-npx playwright test --grep="accessibility"
-
-# Run tests in parallel
-npx playwright test --workers=4
+npm run install:browsers
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
-playwright-typescript-project/
-├── tests/
-│   ├── homepage.spec.ts          # Homepage functionality tests
-│   ├── navigation.spec.ts        # Navigation and routing tests
-│   └── accessibility.spec.ts     # Accessibility compliance tests
-├── utils/
-│   ├── global-setup.ts          # Global test setup configuration
-│   └── global-teardown.ts       # Global test cleanup
-├── test-results/                # Test artifacts and reports
-├── playwright-report/           # HTML test reports
-├── playwright.config.ts         # Main Playwright configuration
-├── tsconfig.json               # TypeScript configuration
-├── package.json                # Project dependencies and scripts
+├── package.json                 # Project dependencies and scripts
+├── playwright.config.js         # Playwright configuration
+├── tests/                       # Test files directory
+│   ├── homepage.spec.js         # Homepage functionality tests
+│   ├── navigation.spec.js       # Navigation and menu tests
+│   ├── forms.spec.js           # Form interactions and input tests
+│   ├── accessibility.spec.js   # Accessibility compliance tests
+│   └── performance.spec.js     # Performance and load time tests
 └── README.md                   # This file
 ```
 
-## 🧪 Test Suites
+## Test Suites
 
-### Homepage Tests (`tests/homepage.spec.ts`)
-- Page loading verification
+### Homepage Tests (`homepage.spec.js`)
+- Basic page loading and structure verification
+- Page reload handling
 - Responsive design testing
-- Basic functionality validation
-- Error handling checks
+- URL validation
 
-### Navigation Tests (`tests/navigation.spec.ts`)
-- Menu and navigation functionality
-- Internal and external link handling
-- Keyboard navigation support
-- Navigation state management
+### Navigation Tests (`navigation.spec.js`)
+- Navigation element detection and interaction
+- Link functionality testing
+- Menu interactions (hamburger menus, dropdowns)
+- Browser navigation (back/forward)
 
-### Accessibility Tests (`tests/accessibility.spec.ts`)
+### Forms Tests (`forms.spec.js`)
+- Form element detection and validation
+- Input field interactions (text, email, password)
+- Button click handling
+- Select dropdown interactions
+- Form submission testing
+
+### Accessibility Tests (`accessibility.spec.js`)
 - Document structure validation
-- Heading hierarchy checks
+- Heading hierarchy checking
 - Image alt text verification
-- Form accessibility compliance
+- Link accessibility testing
+- Form label associations
 - Keyboard navigation support
-- Color contrast analysis
 
-## ⚙️ Configuration
+### Performance Tests (`performance.spec.js`)
+- Page load time measurement
+- Resource loading analysis
+- Concurrent request handling
+- Performance consistency testing
+- Page size optimization checks
 
-### Browser Configuration
+## Running Tests
 
-The project is configured to test across multiple browsers and devices:
-- Desktop: Chrome, Firefox, Safari, Edge
-- Mobile: Chrome Mobile, Safari Mobile
-
-### Timeouts and Retries
-
-- **Action Timeout**: 30 seconds
-- **Navigation Timeout**: 30 seconds
-- **Test Timeout**: 60 seconds
-- **Retries**: 2 on CI, 0 locally
-
-### Reporting
-
-Multiple report formats are generated:
-- **HTML Report**: Interactive report with screenshots and traces
-- **JSON Report**: Machine-readable results
-- **JUnit Report**: CI/CD integration format
-
-## 🔧 Customization
-
-### Updating Base URL
-
-To test a different application, update the `baseURL` in `playwright.config.ts`:
-
-```typescript
-use: {
-  baseURL: 'https://your-app.com',
-  // ... other options
-}
+### Run all tests:
+```bash
+npm test
 ```
 
-### Adding New Tests
-
-1. Create a new test file in the `tests/` directory
-2. Follow the existing patterns for imports and structure
-3. Use descriptive test names and proper assertions
-
-Example test structure:
-
-```typescript
-import { test, expect, type Page } from '@playwright/test';
-
-test.describe('Feature Name Tests', () => {
-  let page: Page;
-
-  test.beforeEach(async ({ browser }) => {
-    page = await browser.newPage();
-    await page.goto('/');
-  });
-
-  test.afterEach(async () => {
-    await page.close();
-  });
-
-  test('should do something specific', async () => {
-    // Test implementation
-  });
-});
+### Run tests in headed mode (visible browser):
+```bash
+npm run test:headed
 ```
 
-## 📊 Reports and Artifacts
+### Run tests with debug mode:
+```bash
+npm run test:debug
+```
 
-After running tests, you can view results:
+### Run tests with UI mode:
+```bash
+npm run test:ui
+```
+
+### Run specific test file:
+```bash
+npx playwright test tests/homepage.spec.js
+```
+
+### Run tests on specific browser:
+```bash
+npx playwright test --project=chromium
+npx playwright test --project=firefox
+npx playwright test --project=webkit
+```
+
+## Test Reports
+
+After running tests, you can view the HTML report:
 
 ```bash
-# Open HTML report
 npm run test:report
-
-# View trace files (for failed tests)
-npx playwright show-trace test-results/trace.zip
 ```
 
-## 🚀 CI/CD Integration
+Reports are generated in multiple formats:
+- HTML report (interactive)
+- JSON report (`test-results.json`)
+- JUnit XML report (`test-results.xml`)
 
-The project is optimized for CI/CD environments:
+## Configuration
 
-- Automatic browser installation
-- Retry logic for flaky tests
-- Multiple report formats
-- Screenshot and video capture on failures
-- Trace collection for debugging
+### Timeouts
+- Test timeout: 60 seconds
+- Expect timeout: 10 seconds
+- Action timeout: 15 seconds
+- Navigation timeout: 30 seconds
 
-### GitHub Actions Example
+### Browsers
+Tests run on multiple browsers by default:
+- Desktop Chrome
+- Desktop Firefox
+- Desktop Safari
+- Mobile Chrome (Pixel 5)
+- Mobile Safari (iPhone 12)
 
-```yaml
-name: Playwright Tests
-on:
-  push:
-    branches: [ main, master ]
-  pull_request:
-    branches: [ main, master ]
-jobs:
-  test:
-    timeout-minutes: 60
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-node@v3
-      with:
-        node-version: 18
-    - name: Install dependencies
-      run: npm ci
-    - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npm test
-    - uses: actions/upload-artifact@v3
-      if: always()
-      with:
-        name: playwright-report
-        path: playwright-report/
-        retention-days: 30
-```
+### Screenshots and Videos
+- Screenshots: Taken on test failure
+- Videos: Recorded on test failure
+- Traces: Captured on first retry
 
-## 🛠️ Troubleshooting
+## Best Practices Implemented
+
+### Selectors
+- Use semantic selectors when possible
+- Prefer `data-testid` attributes for test-specific selectors
+- Avoid brittle CSS selectors
+- Use role-based selectors for accessibility
+
+### Waits
+- Explicit waits with `waitForLoadState`
+- Element visibility checks with `toBeVisible`
+- Network idle waits for dynamic content
+- Timeout configurations for different scenarios
+
+### Assertions
+- Comprehensive visibility checks
+- Timeout specifications for assertions
+- Multiple assertion types (text, attributes, states)
+- Error handling and meaningful error messages
+
+### Element Interactions
+- Hover before click for better reliability
+- Input clearing before filling
+- Proper handling of disabled elements
+- Form submission prevention in tests
+
+## Troubleshooting
 
 ### Common Issues
 
-1. **Application not running**: Ensure your app is running on the configured baseURL
+1. **Application not running**: Ensure your application is running on `http://localhost:3000`
 2. **Browser installation**: Run `npm run install:browsers` if browsers are missing
-3. **Timeout errors**: Increase timeouts in `playwright.config.ts` if needed
-4. **Flaky tests**: Add explicit waits and improve selectors
+3. **Port conflicts**: Update the `baseURL` in `playwright.config.js` if using a different port
+4. **Timeout errors**: Increase timeout values in configuration for slower environments
 
 ### Debug Mode
 
-For debugging failing tests:
-
+For debugging failed tests:
 ```bash
-# Run in debug mode
 npm run test:debug
-
-# Run specific test in debug mode
-npx playwright test tests/homepage.spec.ts --debug
 ```
 
-## 📚 Resources
+This opens Playwright Inspector where you can:
+- Step through tests
+- Inspect elements
+- View console logs
+- Analyze network requests
 
-- [Playwright Documentation](https://playwright.dev/)
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
-- [Playwright Best Practices](https://playwright.dev/docs/best-practices)
-- [Web Accessibility Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+## Extending Tests
 
-## 📄 License
+### Adding New Test Files
+1. Create new `.spec.js` files in the `tests/` directory
+2. Follow the existing naming convention
+3. Import required Playwright functions
+4. Use `test.describe` for test grouping
+5. Include proper setup in `test.beforeEach`
 
-MIT License - feel free to use this project as a starting point for your own automation needs.
+### Adding Custom Selectors
+```javascript
+// Add to playwright.config.js
+use: {
+  // ... other options
+  testIdAttribute: 'data-testid'
+}
+```
 
----
+### Environment Variables
+Create a `.env` file for environment-specific configurations:
+```
+BASE_URL=http://localhost:3000
+TEST_TIMEOUT=60000
+```
 
-**Happy Testing! 🎭**
+## Contributing
+
+1. Follow the existing code structure and naming conventions
+2. Add appropriate assertions and waits
+3. Include error handling for edge cases
+4. Update this README when adding new features
+5. Ensure tests are independent and can run in any order
+
+## License
+
+MIT License - feel free to use this project as a template for your own Playwright automation suites.
